@@ -1,10 +1,13 @@
 [package]
 name = "expect-rust"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Small, dependency-free, Gomega-style matchers for Rust tests: expect(&x).to(equal(y))"
 license = "MIT"
 repository = "https://github.com/netpresslabs/expect-rust"
+
+[lib]
+name = "expect"
 
 [dependencies]
 
