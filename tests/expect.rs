@@ -28,8 +28,7 @@ fn main() {
                 });
 
                 it!("fails to when the matcher doesn't match", {
-                    expect(&failure_of(|| expect(&(2 + 2)).to(equal(5))))
-                        .to(equal("got 4, want to equal 5"));
+                    expect(&failure_of(|| expect(&(2 + 2)).to(equal(5)))).to(equal("got 4, want to equal 5"));
                 });
 
                 it!("passes not_to when the matcher doesn't match", {
@@ -37,14 +36,12 @@ fn main() {
                 });
 
                 it!("fails not_to when the matcher matches", {
-                    expect(&failure_of(|| expect(&(2 + 2)).not_to(equal(4))))
-                        .to(equal("got 4, want to not equal 4"));
+                    expect(&failure_of(|| expect(&(2 + 2)).not_to(equal(4)))).to(equal("got 4, want to not equal 4"));
                 });
 
                 it!("to_not behaves exactly like not_to", {
                     expect(&failure_of(|| expect(&(2 + 2)).to_not(equal(5)))).to(be_empty());
-                    expect(&failure_of(|| expect(&(2 + 2)).to_not(equal(4))))
-                        .to(equal("got 4, want to not equal 4"));
+                    expect(&failure_of(|| expect(&(2 + 2)).to_not(equal(4)))).to(equal("got 4, want to not equal 4"));
                 });
             });
 
@@ -67,12 +64,8 @@ fn main() {
                 });
 
                 it!("quotes strings in the failure message", {
-                    expect(&failure_of(|| {
-                        expect(&"3 minutes ago").to(equal("4 minutes ago"))
-                    }))
-                    .to(equal(
-                        "got \"3 minutes ago\", want to equal \"4 minutes ago\"",
-                    ));
+                    expect(&failure_of(|| expect(&"3 minutes ago").to(equal("4 minutes ago"))))
+                        .to(equal("got \"3 minutes ago\", want to equal \"4 minutes ago\""));
                 });
             });
 
@@ -117,10 +110,8 @@ fn main() {
                 });
 
                 it!("shows the result in the failure message", {
-                    expect(&failure_of(|| {
-                        expect(&Err::<i32, &str>("disk full")).to(be_ok())
-                    }))
-                    .to(equal("got Err(\"disk full\"), want to be Ok"));
+                    expect(&failure_of(|| expect(&Err::<i32, &str>("disk full")).to(be_ok())))
+                        .to(equal("got Err(\"disk full\"), want to be Ok"));
                 });
             });
 
