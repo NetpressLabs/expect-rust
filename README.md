@@ -118,3 +118,6 @@ make check
 The `make test` target prints the specs as a nested describe/it tree, from
 [rsspec](https://crates.io/crates/rsspec); `make check` runs rustfmt, clippy
 and the specs together, quietly unless something fails.
+
+For how we structure specs with `expect` and rsspec, including mocking and
+stubbing, see [docs/FRAMEWORK.md](docs/FRAMEWORK.md).
