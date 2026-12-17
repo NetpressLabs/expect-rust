@@ -12,7 +12,7 @@ dependency-free matcher library in the style of Gomega, Go's matcher library,
 that works with plain `#[test]` functions or any test runner built on panics.
 
 ```rust
-use expect_rust::*;
+use expect::*;
 
 #[test]
 fn greets_the_world() {
@@ -28,8 +28,9 @@ fn greets_the_world() {
 cargo add --dev expect-rust
 ```
 
-The crate is imported as `expect_rust`, since Rust turns the hyphen into an
-underscore. One `use expect_rust::*;` brings in `expect` and every matcher.
+The package is `expect-rust` on crates.io, since `expect` was already taken,
+but the library is named `expect`: one `use expect::*;` brings in the
+`expect` function and every matcher.
 
 ## How it works
 
@@ -82,7 +83,7 @@ A matcher is any type that implements `Matcher<T>` for the type it checks:
 to …", and `show` formats the value under test for the failure message.
 
 ```rust
-use expect_rust::Matcher;
+use expect::Matcher;
 
 struct BeEven;
 

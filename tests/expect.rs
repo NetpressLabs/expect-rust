@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::panic::{self as std_panic, AssertUnwindSafe};
 
-use expect_rust::*;
+use expect::*;
 use rsspec::*;
 
 fn failure_of(f: impl FnOnce()) -> String {
